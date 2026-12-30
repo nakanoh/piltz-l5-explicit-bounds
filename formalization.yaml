@@ -25,13 +25,15 @@ sources:
     type: other
     location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
     declaration: PiltzDivisorProblem.piltz_divisor_problem
-    relationship: reuses definitions only
+    relationship: background
+    note: reuses definitions only
   - title: L5-Breakthrough-04
     archive: FC-scout-l5-piltz-20261230.zip
     sha256: 70eea916da50a730a9289b0cf84eaf34934369367cda6fd1f7e361c1d8d3e31e
     path: proof.md
     proof_sha256: 52c21cf07aac4819b80aaa5137505ecd5e625e33fb12ca34a7073ccd10a98d8c
-    relationship: partial formalization of Theorems A and B
+    relationship: formalizes
+    note: partial formalization of Theorems A and B
 formalization:
   language: Lean 4
   toolchain: leanprover/lean4:v4.36.0
