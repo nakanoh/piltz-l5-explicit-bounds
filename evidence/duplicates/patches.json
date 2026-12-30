@@ -1,0 +1,52 @@
+[
+  {
+    "pr_number": 11114,
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/11114",
+    "files": [
+      "FormalConjectures/Wikipedia/PiltzDivisorProblem.lean"
+    ],
+    "theorems": [
+      "piltz_divisor_problem",
+      "piltzDivisor_two",
+      "piltzDivisor_three_six",
+      "piltzDivisor_three_eight",
+      "piltzSummatory_two_ten",
+      "piltzSummatory_three_ten",
+      "piltzMainTerm_zero",
+      "piltzMainTerm_one"
+    ]
+  },
+  {
+    "pr_number": 6022,
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/6022",
+    "files": [
+      "FormalConjectures/Wikipedia/DirichletDivisorProblem.lean"
+    ],
+    "theorems": [
+      "divisorSummatory_one",
+      "divisor_error_dirichlet",
+      "dirichlet_divisor_problem",
+      "divisor_error_hardy"
+    ]
+  },
+  {
+    "pr_number": 8354,
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/8354",
+    "files": [
+      "FormalConjectures/Wikipedia/DirichletDivisorProblem.lean"
+    ],
+    "theorems": []
+  },
+  {
+    "pr_number": 9077,
+    "url": "https://github.com/google-deepmind/formal-conjectures/pull/9077",
+    "files": [
+      "FormalConjectures/Wikipedia/DirichletDivisorProblem.lean"
+    ],
+    "theorems": [
+      "divisorProblemExponent_lower_bound",
+      "divisorProblemExponent_upper_bound",
+      "divisorProblemExponent_eq"
+    ]
+  }
+]

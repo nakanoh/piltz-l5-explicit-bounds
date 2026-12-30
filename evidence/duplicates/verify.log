@@ -1,0 +1,28 @@
+pal01 q=Piltz raw_hits=0
+pal02 q=PiltzDivisorProblem raw_hits=0
+pal03 repo=nakanoh%2Fpiltz-l4-explicit-bounds raw_hits=0
+pal04 repo=nakanoh%2Fpiltz-l5-explicit-bounds raw_hits=0
+pal05 q=fourfold+divisor raw_hits=0
+pal06 q=quadruple+divisor raw_hits=0
+pal07 q=PiltzError raw_hits=0
+gh05 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh06 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Aopen+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh07 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Aclosed+is%3Aunmerged+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh08 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Amerged+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh09 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Aclosed+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh16 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Aopen+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh17 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+is%3Aclosed+is%3Aunmerged+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh19 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%221200%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh20 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%22100000%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh21 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%2222000%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh22 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22fourfold+divisor%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh23 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22quadruple+divisor%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh24 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22zeta%22+%22fourth+moment%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh25 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%22weighted%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+gh26 q=repo%3Agoogle-deepmind%2Fformal-conjectures+is%3Apr+%22Piltz%22+%22explicit%22+in%3Atitle%2Cbody%2Ccomments&per_page=100 raw_hits=0
+GitHub REST all 9443 open 2467 closed_unmerged 2077 merged 4899 Piltz_control [11114]
+Palomar revision 4680 pages 188 latest 4677 candidates 12
+GitHub pages 96 rows 9536 unique 9443 title_body 15 REST_candidates 30
+github reviewed 37 different_targets 37 same_target_by_recorded_review 0
+palomar reviewed 12 different_targets 12 same_target_by_recorded_review 0
+PASS metadata review coverage. Exhaustive theorem equivalence and priority remain UNVERIFIED.

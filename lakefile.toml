@@ -1,0 +1,44 @@
+name = "piltzfive"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Arithmetic"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Definitions"
+
+[[lean_lib]]
+name = "Finite"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Residue"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Tail"
+
+[[lean_lib]]
+name = "Weighted"
+
+[[lean_lib]]
+name = "Zeta"

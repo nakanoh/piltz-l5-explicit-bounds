@@ -1,0 +1,117 @@
+version: "v0.4"
+project:
+  name: piltz-l5-explicit-bounds
+  title: Explicit bounds for the fourfold Piltz error on initial intervals
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/piltz-l5-explicit-bounds
+  license: Apache-2.0
+  description: >
+    SELF-CONTAINED / EXPLICIT on the stated initial intervals. Includes an
+    explicit global logarithmic estimate, a cubic residue identity and a
+    CONDITIONAL / EXPLICIT extension of the three powers to all x at least two.
+repository:
+  role: substantive-development
+  url: https://github.com/nakanoh/piltz-l5-explicit-bounds
+  branch: main
+sources:
+  - title: Piltz divisor problem
+    repository: https://github.com/google-deepmind/formal-conjectures
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    path: FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    blob: 0f13aa0b89f662d2985b5c34c79483029e0b6d15
+    sha256: 4d73616739509e3b1010f4a5228cb9e50057a13ba85e1e13b58f380d25818198
+    url: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    type: other
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+    declaration: PiltzDivisorProblem.piltz_divisor_problem
+    relationship: reuses definitions only
+  - title: L5-Breakthrough-04
+    archive: FC-scout-l5-piltz-20261230.zip
+    sha256: 70eea916da50a730a9289b0cf84eaf34934369367cda6fd1f7e361c1d8d3e31e
+    path: proof.md
+    proof_sha256: 52c21cf07aac4819b80aaa5137505ecd5e625e33fb12ca34a7073ccd10a98d8c
+    relationship: partial formalization of Theorems A and B
+formalization:
+  language: Lean 4
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  challenge: Challenge.lean
+  solution: Solution.lean
+  comparator: comparator.json
+  explicit_constants: true
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  proves_upstream_conjecture: false
+  unconditional_results:
+    - PiltzL5.Verified.theoremA_initial
+    - PiltzL5.Verified.separate_ranges
+    - PiltzL5.Verified.global_logarithmic
+    - PiltzL5.Verified.main_term
+    - PiltzL5.Verified.arithmetic_lower
+    - PiltzL5.Verified.arithmetic_upper
+    - PiltzL5.Verified.regular_part
+    - PiltzL5.Verified.regular_coefficients
+    - PiltzL5.Verified.zeta_circle
+    - PiltzL5.Verified.coefficient_bounds
+    - PiltzL5.Verified.numerical_table
+    - PiltzL5.Verified.numerical_powers
+    - PiltzL5.Verified.numerical_U
+  conditional_results:
+    - PiltzL5.Verified.weighted_table
+    - PiltzL5.Verified.interval_reduction
+    - PiltzL5.Verified.theorems_AB
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "11M06"]
+status:
+  scope: SELF-CONTAINED / EXPLICIT for the initial ranges. CONDITIONAL / EXPLICIT for the full powers.
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PiltzL5.Verified.theoremA_initial
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.separate_ranges
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.global_logarithmic
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.main_term
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.arithmetic_lower
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.arithmetic_upper
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.regular_part
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.regular_coefficients
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.zeta_circle
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.coefficient_bounds
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.numerical_table
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.numerical_powers
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.numerical_U
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.weighted_table
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.interval_reduction
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: PiltzL5.Verified.theorems_AB
+      file: Solution.lean
+      comparator_config: comparator.json

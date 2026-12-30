@@ -1,0 +1,131 @@
+name: Lean verification
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
+      COMPARATOR_BWRAP: /usr/bin/bwrap
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install verification dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends apparmor apparmor-profiles apparmor-utils bubblewrap python3-yaml zstd
+          mkdir -p verification-logs
+
+      - name: Check source inventory, metadata and proof restrictions
+        run: |
+          set -euo pipefail
+          python3 scripts/manifest.py --check
+          sha256sum -c SHA256SUMS | tee verification-logs/manifest.log
+          git rev-parse HEAD | tee verification-logs/revision.log
+          git log -1 --format='%an <%ae>%n%cn <%ce>' | tee verification-logs/authors.log
+          test "$(grep -Fxc 'Hirofumi Nakano <548145+nakanoh@users.noreply.github.com>' verification-logs/authors.log)" = 2
+          /usr/bin/python3 scripts/verify.py metadata | tee verification-logs/metadata.log
+
+      - name: Check pinned mathematical definitions and duplication evidence
+        run: |
+          set -euo pipefail
+          file=FormalConjectures/Wikipedia/PiltzDivisorProblem.lean
+          revision=d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+          curl -fsSL --retry 4 "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/$revision/$file" |
+            python3 scripts/upstream.py | tee verification-logs/upstream.log
+          (cd evidence/duplicates && python3 -B verify.py) | tee verification-logs/duplicates.log
+          python3 scripts/privacy.py | tee verification-logs/privacy.log
+
+      - name: Load the Bubblewrap AppArmor profile and test namespaces
+        run: |
+          set -euo pipefail
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          {
+            bwrap --version
+            bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+            echo "Bubblewrap AppArmor profile loaded and namespace probe passed"
+          } | tee verification-logs/sandbox.log
+
+      - name: Install Lean 4.36.0
+        run: |
+          set -euo pipefail
+          version=$(cut -d: -f2 lean-toolchain)
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 4 "https://github.com/leanprover/lean4/releases/download/$version/lean-${version#v}-linux.tar.zst" |
+            tar --zstd -x -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          { lean --version; lake --version; } | tee verification-logs/toolchain.log
+          grep -F 'Lean (version 4.36.0,' verification-logs/toolchain.log
+
+      - name: Resolve dependencies and fetch the cache for all direct Mathlib imports
+        run: |
+          set -euo pipefail
+          test -s lake-manifest.json
+          python3 scripts/verify.py imports | tee verification-logs/imports.log
+          mapfile -t modules < verification-logs/imports.log
+          lake exe cache get "${modules[@]}" 2>&1 | tee verification-logs/cache.log
+
+      - name: Build Challenge, Solution and Audit
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          lake --wfail build 2>&1 | tee verification-logs/build.log
+
+      - name: Print and verify axioms of every target
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean 2>&1 | tee verification-logs/axioms.log
+          python3 scripts/verify.py axioms verification-logs/axioms.log
+
+      - name: Replay every local module with leanchecker
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          lake env python3 scripts/verify.py leanchecker | tee verification-logs/leanchecker.log
+
+      - name: Run lake comparator inside the built-in Bubblewrap sandbox
+        run: |
+          set -euo pipefail
+          ulimit -s 262144
+          test -x "$COMPARATOR_BWRAP"
+          lake comparator 2>&1 | tee verification-logs/comparator.log
+          python3 scripts/verify.py comparator verification-logs/comparator.log
+
+      - name: Check repository and runner credential state
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          python3 scripts/manifest.py --check
+          if gh auth status --hostname github.com >/dev/null 2>&1; then
+            gh auth logout --hostname github.com
+          fi
+          if gh auth status --hostname github.com >/dev/null 2>&1; then
+            exit 1
+          fi
+          echo 'No active GitHub CLI login on runner' | tee verification-logs/logout.log
+
+      - name: Preserve verification logs and dependency revisions
+        uses: actions/upload-artifact@v7
+        with:
+          name: lean-verification
+          path: |
+            verification-logs/*.log
+            lake-manifest.json
+          if-no-files-found: error

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PiltzL5.Verified.theoremA_initial",
+    "PiltzL5.Verified.separate_ranges",
+    "PiltzL5.Verified.global_logarithmic",
+    "PiltzL5.Verified.main_term",
+    "PiltzL5.Verified.arithmetic_lower",
+    "PiltzL5.Verified.arithmetic_upper",
+    "PiltzL5.Verified.regular_part",
+    "PiltzL5.Verified.regular_coefficients",
+    "PiltzL5.Verified.zeta_circle",
+    "PiltzL5.Verified.coefficient_bounds",
+    "PiltzL5.Verified.numerical_table",
+    "PiltzL5.Verified.numerical_powers",
+    "PiltzL5.Verified.numerical_U",
+    "PiltzL5.Verified.weighted_table",
+    "PiltzL5.Verified.interval_reduction",
+    "PiltzL5.Verified.theorems_AB"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

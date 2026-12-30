@@ -1,0 +1,25 @@
+{
+  "github": [
+    {"ids":[11114],"other":"The upstream Piltz conjecture statement and small examples. No explicit fourfold error bound."},
+    {"ids":[6022,8354,9077],"other":"The twofold Dirichlet divisor problem, including exponent bounds."},
+    {"ids":[8381],"other":"The Gauss circle problem."},
+    {"ids":[5335,9303],"other":"Numerical substring in Serre uniformity and lonely runners."},
+    {"ids":[4029,9301,9392,9716,10096],"other":"Titchmarsh matches in Erdos 696, short-interval prime counts, the Mertens conjecture and divisor sums for individual integers."},
+    {"ids":[1354,2405,4086,4194,5033,5914,6133,6264,6383,6658,6661,7008,7904,8442,8737],"other":"Erdos problems about divisors of individual integers, their sizes, spacing, ratios and distribution."},
+    {"ids":[11737,11803,12091,12103,12347],"other":"Unitary perfect numbers, adjacent sums of divisors, group theory and subset sums."},
+    {"ids":[7164],"other":"Erdos 444 counts divisors belonging to a prescribed infinite set."},
+    {"ids":[8349,8611],"other":"The second and fourth asymptotic zeta moments in PALOMAR-2026-12-11-000010 v1."},
+    {"ids":[10592],"other":"A four-term arithmetic progression construction."},
+    {"ids":[11337],"other":"The Gonek conjecture on negative moments of derivatives at zeros."}
+  ],
+  "palomar": [
+    {"ids":["PALOMAR-2026-12-05-000072"],"other":"The double divisor problem and Gauss circle problem."},
+    {"ids":["PALOMAR-2026-12-11-000010"],"other":"Asymptotics for unweighted second and fourth moments on the critical line. The d(n)^2/n sum appearing there differs from the pointwise fourfold error and the L5 weighted integral estimate."},
+    {"ids":["PALOMAR-2026-09-12-000004","PALOMAR-2026-09-21-000004"],"other":"Perfect-power differences."},
+    {"ids":["PALOMAR-2026-11-26-000025","PALOMAR-2026-12-22-000107"],"other":"Density in the square lattice and sphere packing in dimension four."},
+    {"ids":["PALOMAR-2026-12-12-000025"],"other":"Product permutation actions and a hyperbola method."},
+    {"ids":["PALOMAR-2026-12-16-000009","PALOMAR-2026-12-22-000197"],"other":"Graph degree and coloring or Ramsey theory."},
+    {"ids":["PALOMAR-2026-12-21-000085","PALOMAR-2026-12-24-000136"],"other":"Erdos 647 and 144 on divisibility and close divisors."},
+    {"ids":["PALOMAR-2026-12-24-000273"],"other":"Hurwitz determinant in a biochemical reaction network."}
+  ]
+}
