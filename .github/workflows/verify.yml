@@ -40,6 +40,30 @@ jobs:
           git log -1 --format='%an <%ae>%n%cn <%ce>' | tee verification-logs/authors.log
           test "$(grep -Fxc 'Hirofumi Nakano <548145+nakanoh@users.noreply.github.com>' verification-logs/authors.log)" = 2
           /usr/bin/python3 scripts/verify.py metadata | tee verification-logs/metadata.log
+          command -p python3 -I - <<'PY' | tee -a verification-logs/metadata.log
+          from pathlib import Path
+          import yaml
+
+          path = Path("formalization.yaml")
+          assert path.is_file() and not path.is_symlink()
+          doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+          assert doc["version"] == "v0.4"
+          assert doc["project"]["authors"] == ["Hirofumi Nakano"]
+          assert doc["project"]["responsible_maintainers"] == ["Hirofumi Nakano"]
+          methods = doc["automation"]["methods"]
+          assert isinstance(methods, list) and methods
+          for item in methods:
+              assert isinstance(item, dict)
+              method = item["method"]
+              assert isinstance(method, str) and 1 <= len(method) <= 500 and method.strip()
+          status = doc["review"]["status"]
+          assert isinstance(status, str) and status.strip()
+          assert "\u306a\u304b\u306e" not in Path("README.md").read_text(encoding="utf-8")
+          license_text = Path("LICENSE").read_text(encoding="utf-8")
+          assert "Copyright 2026 Hirofumi Nakano" in license_text and "[yyyy]" not in license_text
+          print("yaml.safe_load PASS", doc["version"], "automation.methods", methods, "review.status", status)
+          print("Project attribution, README and LICENSE PASS")
+          PY
 
       - name: Check pinned mathematical definitions and duplication evidence
         run: |
